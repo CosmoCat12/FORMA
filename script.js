@@ -115,3 +115,19 @@ dialog.addEventListener('click', event => {
     dialog.close();
   }
 });
+
+
+if (menuToggle && nav) {
+  menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+
+    const isOpen = nav.classList.contains("active");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  })}
